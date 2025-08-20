@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card form-premium shadow-lg p-4" style="min-width: 440px; border-radius: 2rem;">
+        <div class="card-header-premium mb-3">
+            <i class="bi bi-capsule"></i>
+            Ajouter un traitement
+            <span class="badge-nouveau">Nouveau</span>
+        </div>
+        <form method="post" autocomplete="off">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3 form-floating">
+                    {{ field|add_class:'form-control' }}
+                    <label for="id_{{ field.name }}">{{ field.label }}</label>
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-check-circle me-2"></i>Enregistrer</button>
+                <a href="{% url 'liste_traitements' dossier.id %}" class="btn btn-secondary flex-fill">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

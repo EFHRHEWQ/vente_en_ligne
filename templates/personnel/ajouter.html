@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card form-premium shadow-lg p-4" style="min-width: 440px; border-radius: 2rem;">
+        <div class="card-header-premium mb-3">
+            <i class="bi bi-person-plus"></i>
+            Ajouter un membre du personnel
+            <span class="badge-nouveau">Nouveau</span>
+        </div>
+        <form method="post" autocomplete="off">
+            {% csrf_token %}
+            <h5 class="mb-2 mt-2 text-primary"><i class="bi bi-person-circle me-1"></i>Compte utilisateur</h5>
+            {% for field in user_form %}
+                <div class="mb-3 form-floating">
+                    {{ field|add_class:'form-control' }}
+                    <label for="id_{{ field.name }}">{{ field.label }}</label>
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <h5 class="mb-2 mt-3 text-primary"><i class="bi bi-person-badge me-1"></i>Informations personnelles</h5>
+            {% for field in personnel_form %}
+                <div class="mb-3 form-floating">
+                    {{ field|add_class:'form-control' }}
+                    <label for="id_{{ field.name }}">{{ field.label }}</label>
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-check-circle me-2"></i>Enregistrer</button>
+                <a href="{% url 'liste_personnel' %}" class="btn btn-secondary flex-fill">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

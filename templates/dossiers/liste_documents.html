@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0"><i class="bi bi-folder2-open text-primary me-2"></i>Documents médicaux du dossier de {{ dossier.patient }}</h2>
+        <a href="{% url 'ajouter_document' dossier.id %}" class="btn btn-success btn-lg shadow-sm"><i class="bi bi-file-earmark-plus me-2"></i>Ajouter un document</a>
+    </div>
+    <div class="card shadow-lg p-4" style="border-radius: 1.5rem;">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Type</th>
+                    <th>Fichier</th>
+                    <th>Date d'ajout</th>
+                    <th>Ajouté par</th>
+                    <th>Commentaire</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc.get_type_document_display }}</td>
+                    <td><a href="{{ doc.fichier.url }}" target="_blank" class="btn btn-sm btn-outline-info"><i class="bi bi-file-earmark-text"></i> Voir</a></td>
+                    <td>{{ doc.date_ajout|date:'d/m/Y H:i' }}</td>
+                    <td>{{ doc.ajoute_par }}</td>
+                    <td>{{ doc.commentaire }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted">Aucun document médical enregistré.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

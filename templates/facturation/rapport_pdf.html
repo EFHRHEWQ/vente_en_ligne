@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport financier</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+        }
+        h2 {
+            color: #6366f1;
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+        h3 {
+            color: #6366f1;
+            margin-top: 2.2rem;
+            margin-bottom: 0.7rem;
+            font-size: 1.25rem;
+        }
+        .summary {
+            background: rgba(99,102,241,0.07);
+            border-radius: 1.2rem;
+            padding: 1.1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.06);
+            font-size: 1.13rem;
+        }
+        .summary strong {
+            color: #6366f1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 1.1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.06);
+        }
+        th, td {
+            border: 1px solid #e0e7ff;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #e0e7ff;
+            color: #6366f1;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <h2>Rapport financier global</h2>
+    <div class="summary">
+        <strong>Total factures émises :</strong> {{ total_factures }} €<br>
+        <strong>Total paiements reçus :</strong> {{ total_recu }} €
+    </div>
+    <h3>Factures</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Patient</th><th>Montant</th><th>Payée</th><th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for facture in factures %}
+            <tr>
+                <td>{{ facture.id }}</td>
+                <td>{{ facture.patient }}</td>
+                <td>{{ facture.montant }}</td>
+                <td>{% if facture.payee %}<span style="color:#22c55e;font-weight:600">Oui</span>{% else %}<span style="color:#ef4444;font-weight:600">Non</span>{% endif %}</td>
+                <td>{{ facture.date_emission|date:'d/m/Y' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Paiements</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th><th>Facture</th><th>Montant</th><th>Mode</th><th>Référence</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for paiement in paiements %}
+            <tr>
+                <td>{{ paiement.date_paiement|date:'d/m/Y H:i' }}</td>
+                <td>#{{ paiement.facture.id }}</td>
+                <td>{{ paiement.montant }}</td>
+                <td>{{ paiement.get_mode_display }}</td>
+                <td>{{ paiement.reference }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

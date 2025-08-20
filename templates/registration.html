@@ -1,0 +1,36 @@
+{% load widget_tweaks %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="min-width: 370px; border-radius: 1.5rem;">
+        <div class="text-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Logo Clinique" width="56" height="56" class="mb-2">
+            <h2 class="fw-bold">Inscription</h2>
+            <p class="text-muted">Créez votre compte personnel</p>
+        </div>
+        <form method="post" autocomplete="off">
+            {% csrf_token %}
+            <div class="mb-3 form-floating">
+                {{ form.username|add_class:'form-control' }}
+                <label for="id_username">Nom d'utilisateur</label>
+            </div>
+            <div class="mb-3 form-floating">
+                {{ form.email|add_class:'form-control' }}
+                <label for="id_email">Adresse e-mail</label>
+            </div>
+            <div class="mb-3 form-floating">
+                {{ form.password|add_class:'form-control' }}
+                <label for="id_password">Mot de passe</label>
+            </div>
+            <div class="mb-3">
+                <label for="id_role" class="form-label">Rôle</label>
+                {{ form.role|add_class:'form-select' }}
+            </div>
+            <button type="submit" class="btn btn-success w-100 py-2"><i class="bi bi-person-plus me-2"></i>S'inscrire</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/login/" class="text-decoration-none">Déjà un compte ? Se connecter</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

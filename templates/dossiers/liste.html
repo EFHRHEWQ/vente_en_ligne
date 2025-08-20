@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0"><i class="bi bi-folder2-open text-primary me-2"></i>Liste des dossiers médicaux</h2>
+        <a href="{% url 'ajouter_dossier' %}" class="btn btn-success btn-lg shadow-sm"><i class="bi bi-folder-plus me-2"></i>Ajouter un dossier</a>
+    </div>
+    <div class="card shadow-lg p-4" style="border-radius: 1.5rem;">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Patient</th>
+                    <th>Documents</th>
+                    <th>Traitements en cours</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dossier in dossiers %}
+                <tr>
+                    <td class="fw-semibold">{{ dossier.patient }}</td>
+                    <td>
+                        {% if dossier.documents.all %}
+                            {% for doc in dossier.documents.all %}
+                                <a href="{{ doc.fichier.url }}" class="btn btn-sm btn-outline-info mb-1" target="_blank">
+                                    <i class="bi bi-file-earmark-text"></i> {{ doc.get_type_document_display }}<br><span class="small text-muted">({{ doc.date_ajout|date:'d/m/Y H:i' }})</span>
+                                </a><br/>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        {% else %}-{% endif %}
+                    </td>
+                    <td>{{ dossier.traitements_en_cours|truncatechars:30 }}</td>
+                    <td>
+                        <a href="{% url 'liste_documents' dossier.pk %}" class="btn btn-sm btn-outline-info me-1" title="Voir documents"><i class="bi bi-file-earmark-text"></i></a>
+                        <a href="{% url 'liste_traitements' dossier.pk %}" class="btn btn-sm btn-outline-success me-1" title="Voir traitements"><i class="bi bi-capsule"></i></a>
+                        <a href="{% url 'modifier_dossier' dossier.pk %}" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil-square"></i></a>
+                        <a href="{% url 'supprimer_dossier' dossier.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center text-muted">Aucun dossier médical enregistré.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

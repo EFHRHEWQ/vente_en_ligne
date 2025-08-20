@@ -1,0 +1,18 @@
+[
+  {
+    "model": "consultations.typeconsultation",
+    "pk": 1,
+    "fields": {
+      "nom": "Consultation générale",
+      "tarif": "15000.00"
+    }
+  },
+  {
+    "model": "consultations.typeconsultation",
+    "pk": 2,
+    "fields": {
+      "nom": "Consultation spécialisée",
+      "tarif": "25000.00"
+    }
+  }
+]

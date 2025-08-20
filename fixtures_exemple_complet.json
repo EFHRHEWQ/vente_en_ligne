@@ -1,0 +1,132 @@
+[
+  {
+    "model": "patients.patient",
+    "pk": 1,
+    "fields": {
+      "nom": "Sow",
+      "prenom": "Mohamed",
+      "date_naissance": "1985-04-12",
+      "adresse": "123 Avenue de la Santé, Nouakchott",
+      "contact": "+22212345678",
+      "antecedents": "Allergie à la pénicilline, Hypertension",
+      "code_unique": "P20250820001",
+      "date_inscription": "2025-08-20T09:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "user1",
+      "password": "pbkdf2_sha256$260000$test$testhash",  
+      "is_superuser": false,
+      "is_staff": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "personnel.personnel",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "nom": "Ba",
+      "prenom": "Aïcha",
+      "role": "medecin",
+      "specialite": "Médecine générale",
+      "contact": "+22298765432"
+    }
+  },
+  {
+    "model": "dossiers.dossiermedical",
+    "pk": 1,
+    "fields": {
+      "patient": 1,
+      "traitements_en_cours": "Paracétamol 1g, 3 fois par jour, pendant 7 jours"
+    }
+  },
+  {
+    "model": "dossiers.documentmedical",
+    "pk": 1,
+    "fields": {
+      "dossier": 1,
+      "type_document": "ordonnance",
+      "fichier": "documents/ordonnance_mohamed_sow.pdf",
+      "date_ajout": "2025-08-20T09:30:00Z",
+      "ajoute_par": 1,
+      "commentaire": "Ordonnance pour fièvre persistante"
+    }
+  },
+  {
+    "model": "dossiers.traitement",
+    "pk": 1,
+    "fields": {
+      "dossier": 1,
+      "date_debut": "2025-08-20",
+      "date_fin": "2025-08-27",
+      "medicament": "Paracétamol 1g",
+      "posologie": "1 comprimé matin, midi et soir",
+      "observations": "Aucune réaction indésirable",
+      "ajoute_par": 1,
+      "date_ajout": "2025-08-20T09:35:00Z"
+    }
+  },
+  {
+    "model": "consultations.typeconsultation",
+    "pk": 1,
+    "fields": {
+      "nom": "Consultation générale",
+      "tarif": "15000.00"
+    }
+  },
+  {
+    "model": "consultations.consultation",
+    "pk": 1,
+    "fields": {
+      "patient": 1,
+      "medecin": 1,
+      "type_consultation": 1,
+      "date": "2025-08-20T09:15:00Z",
+      "symptomes": "Fièvre, maux de tête",
+      "diagnostic": "Syndrome grippal",
+      "prescription": "Paracétamol 1g et repos"
+    }
+  },
+  {
+    "model": "facturation.facture",
+    "pk": 1,
+    "fields": {
+      "patient": 1,
+      "consultation": 1,
+      "montant": "15000.00",
+      "date_emission": "2025-08-20T09:20:00Z",
+      "payee": false,
+      "mode_paiement": "especes",
+      "echeancier": false,
+      "montant_restant": "5000.00",
+      "assurance_part": "0.00",
+      "patient_part": "10000.00"
+    }
+  },
+  {
+    "model": "facturation.paiement",
+    "pk": 1,
+    "fields": {
+      "facture": 1,
+      "date_paiement": "2025-08-20T09:25:00Z",
+      "montant": "10000.00",
+      "mode": "especes",
+      "reference": "REC-20250820-001"
+    }
+  },
+  {
+    "model": "dossiers.journalaccesdossier",
+    "pk": 1,
+    "fields": {
+      "dossier": 1,
+      "utilisateur": 2,
+      "action": "consultation",
+      "date": "2025-08-20T09:40:00Z",
+      "details": "Accès au dossier lors de la consultation médicale"
+    }
+  }
+]

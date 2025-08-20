@@ -1,0 +1,43 @@
+/* Style premium pour l'admin Django */
+body.login, body {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%) !important;
+}
+#header, .module caption, .breadcrumbs {
+    background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%) !important;
+    color: #fff !important;
+    border-radius: 0 0 1.5rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(99,102,241,0.13);
+}
+#header h1, #header a, .breadcrumbs a {
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+#user-tools {
+    color: #fbbf24 !important;
+    font-weight: 600;
+}
+#content-main .module, .module table {
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 16px rgba(99,102,241,0.07);
+    background: #fff;
+}
+.button, input[type=submit], input[type=button], .submit-row input {
+    background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%) !important;
+    color: #fff !important;
+    border-radius: 1.2rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.10);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 24px rgba(99,102,241,0.18);
+}
+#footer {
+    background: none;
+    color: #6366f1;
+    font-weight: 600;
+    letter-spacing: 1px;
+}

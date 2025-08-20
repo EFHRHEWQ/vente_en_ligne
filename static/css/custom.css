@@ -1,0 +1,151 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8fafc;
+}
+
+.navbar-brand {
+    letter-spacing: 2px;
+    font-size: 1.4rem;
+}
+
+.card {
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    border: none;
+}
+
+.bg-primary {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%) !important;
+}
+
+.btn-primary, .btn-success {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%) !important;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.table-primary {
+    background: linear-gradient(90deg, #e3f0ff 0%, #cbe2ff 100%);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f4f8fb;
+}
+
+h2, .display-4 {
+    color: #0056b3;
+}
+
+/* Responsive cards */
+@media (max-width: 768px) {
+    .card { margin-bottom: 1.5rem; }
+}
+
+/* Formulaires premium */
+.form-control, .form-select {
+    border-radius: 1.2rem;
+    border: 2px solid #e0e7ff;
+    background: #f8fafc;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.04);
+    font-size: 1.08rem;
+    padding: 0.9rem 1.2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 0.2rem rgba(99,102,241,0.13);
+    background: #fff;
+}
+.form-label {
+    font-weight: 600;
+    color: #6366f1;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.5px;
+}
+input[type="checkbox"], input[type="radio"] {
+    accent-color: #6366f1;
+}
+.btn-primary, .btn-success {
+    border-radius: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 0.7rem 2.2rem;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.10);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover, .btn-success:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 24px rgba(99,102,241,0.18);
+}
+.form-floating > .form-control, .form-floating > .form-select {
+    height: calc(3.5rem + 2px);
+    padding: 1.2rem 1.2rem 0.5rem 1.2rem;
+}
+.form-floating > label {
+    color: #6366f1;
+    font-weight: 500;
+    opacity: 0.85;
+}
+input[type="date"], input[type="time"] {
+    min-width: 180px;
+}
+::-webkit-input-placeholder { color: #b6b6c9; opacity: 1; }
+::-moz-placeholder { color: #b6b6c9; opacity: 1; }
+:-ms-input-placeholder { color: #b6b6c9; opacity: 1; }
+::placeholder { color: #b6b6c9; opacity: 1; }
+
+/* Cartes de formulaire premium */
+.card.form-premium, .card.form-premium-lg, .card.shadow-lg.p-4 {
+    background: linear-gradient(135deg, #f8fafc 60%, #e0e7ff 100%);
+    border-radius: 1.7rem;
+    box-shadow: 0 8px 32px 0 rgba(99,102,241,0.13), 0 1.5px 8px 0 rgba(99,102,241,0.07), 0 0 0 6px rgba(99,102,241,0.07);
+    border: 2.5px solid #6366f1;
+    position: relative;
+    overflow: visible;
+}
+.card.form-premium::after, .card.form-premium-lg::after, .card.shadow-lg.p-4::after {
+    content: '';
+    position: absolute;
+    top: -18px; left: -18px; right: -18px; bottom: -18px;
+    z-index: -1;
+    border-radius: 2rem;
+    background: radial-gradient(circle at 20% 10%, #6366f1 0%, transparent 70%);
+    opacity: 0.13;
+    filter: blur(8px);
+}
+.card-header-premium {
+    background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+    color: #fff;
+    border-radius: 1.2rem 1.2rem 0 0;
+    padding: 1.2rem 1.5rem 1rem 1.5rem;
+    margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.10);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    position: relative;
+}
+.card-header-premium .badge-nouveau {
+    background: linear-gradient(90deg, #fbbf24 0%, #f59e42 100%);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+    padding: 0.3rem 1rem;
+    margin-left: 0.7rem;
+    box-shadow: 0 2px 8px rgba(251,191,36,0.12);
+}
+.card-header-premium i {
+    font-size: 1.6rem;
+    color: #fff;
+    opacity: 0.92;
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajoutez ici d'autres styles personnalisés pour un rendu moderne */
